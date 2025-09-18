@@ -2,41 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* TEXPO 2026 Editorial Minimalism Design System */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    /* Core Colors - Fashion Exhibition Palette */
+    --background: 0 0% 100%;              /* Pure white #FFFFFF */
+    --foreground: 0 0% 3.9%;              /* Deep black #0A0A0A */
+    
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 0 0% 3.9%;
+    
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
+    --popover-foreground: 0 0% 3.9%;
+    
+    /* Brand Colors */
+    --primary: 355 85% 47%;               /* Bright red #D71920 */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 96.1%;              /* Light grey #F5F5F5 */
+    --secondary-foreground: 0 0% 3.9%;
+    
+    --accent: 51 100% 50%;                /* Gold #FFD700 */
+    --accent-foreground: 0 0% 3.9%;
+    
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45%;
+    
+    --destructive: 355 85% 47%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 89.4%;
+    --input: 0 0% 89.4%;
+    --ring: 355 85% 47%;
+    
     --radius: 0.5rem;
+    
+    /* TEXPO Custom Design Tokens */
+    --texpo-hero-size: 4.5rem;           /* 72px for hero titles */
+    --texpo-body-size: 1.125rem;         /* 18px for body text */
+    --texpo-line-height: 1.8;            /* Spacious line height */
+    
+    /* Glassmorphism */
+    --glass-bg: 0 0% 100% / 0.8;
+    --glass-border: 0 0% 100% / 0.2;
+    --glass-shadow: 0 8px 32px 0 hsl(0 0% 0% / 0.08);
+    
+    /* 3D Animation Variables */
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    --translate-z: 0px;
 
     --sidebar-background: 0 0% 98%;
 
@@ -101,5 +116,90 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: var(--texpo-body-size);
+    line-height: var(--texpo-line-height);
+    cursor: none; /* Custom cursor for 2026 feel */
+  }
+}
+
+/* TEXPO 2026 Custom Styles */
+@layer utilities {
+  /* Typography System */
+  .texpo-hero-title {
+    font-size: var(--texpo-hero-size);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  
+  .texpo-body {
+    font-size: var(--texpo-body-size);
+    line-height: var(--texpo-line-height);
+    font-weight: 300;
+  }
+  
+  /* Glassmorphism Effects */
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+  
+  /* 3D Abstract Shapes */
+  .abstract-shape {
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  
+  .abstract-rectangle {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    border-radius: 8px;
+    transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) translateZ(var(--translate-z));
+  }
+  
+  /* Hover Interactions */
+  .texpo-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .texpo-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px hsl(var(--foreground) / 0.1);
+  }
+  
+  /* Custom Cursor */
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: hsl(var(--primary));
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  
+  /* Bento Grid System */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  
+  .bento-large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .bento-wide {
+    grid-column: span 2;
+  }
+  
+  .bento-tall {
+    grid-row: span 2;
   }
 }

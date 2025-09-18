@@ -80,10 +80,53 @@ export default {
             height: "0",
           },
         },
+        // TEXPO 2026 Animations
+        "fade-in-up": {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
+        "float": {
+          "0%, 100%": {
+            transform: "translateY(0px)",
+          },
+          "50%": {
+            transform: "translateY(-10px)",
+          },
+        },
+        "rotate-3d": {
+          "0%": {
+            transform: "rotateX(0deg) rotateY(0deg)",
+          },
+          "50%": {
+            transform: "rotateX(10deg) rotateY(10deg)",
+          },
+          "100%": {
+            transform: "rotateX(0deg) rotateY(0deg)",
+          },
+        },
+        "pulse-scale": {
+          "0%, 100%": {
+            transform: "scale(1)",
+          },
+          "50%": {
+            transform: "scale(1.05)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        // TEXPO 2026 Animations
+        "fade-in-up": "fade-in-up 0.6s ease-out",
+        "float": "float 3s ease-in-out infinite",
+        "rotate-3d": "rotate-3d 4s ease-in-out infinite",
+        "pulse-scale": "pulse-scale 2s ease-in-out infinite",
       },
     },
   },
